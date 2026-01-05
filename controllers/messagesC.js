@@ -27,17 +27,9 @@ async function getMessagesSortedByCreated_at(req, res) {
 
 async function getMessageByUser(req, res) {
     try {
-        const user = await getUserById(req.params.userId)
-        console.log(user);
-        console.log(typeof user.username);
-        console.log(req.body.username);
-        console.log(typeof req.body.username);
-        
-        
+        const user = await getUserById(req.params.userId)       
         if (user.username === req.body.username) {
             const result = await getDataByUserId(user.id)
-            console.log(result);
-            
             res.json(result)
         }
         else res.json("This is not your id.")
